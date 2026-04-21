@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trip Flow</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen" aria-label="Trip flow">
+        <div class="design-canvas">
+          <div class="page-stack">
+            <section class="page page--itinerary is-active" aria-label="Trip itinerary page">
+              <img
+                class="screen__background"
+                src="https://www.figma.com/api/mcp/asset/9c1f9cb0-f440-480f-b08e-8889178c04f3"
+                alt=""
+              />
+
+              <header class="status-bar" aria-hidden="true">
+                <span class="status-time">9:41</span>
+                <div class="status-icons">
+                  <span class="signal-bars">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="wifi-icon"></span>
+                  <span class="battery-icon"><b></b></span>
+                </div>
+              </header>
+
+              <img
+                class="route-graphic"
+                src="https://www.figma.com/api/mcp/asset/1fb887a7-2cd1-4827-9eb6-0ae82c7f3a84"
+                alt=""
+              />
+
+              <section class="sheet" aria-label="Itinerary sheet">
+                <div class="sheet__header">
+                  <button class="icon-button" type="button" aria-label="Go back">
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/d71041cb-896c-45ae-91ec-5c21cae31337"
+                      alt=""
+                    />
+                  </button>
+                  <h1>Your Itinerary</h1>
+                </div>
+
+                <div class="itinerary-card">
+                  <div class="itinerary-line"></div>
+
+                  <article class="stop stop--pickup">
+                    <img
+                      class="stop__icon"
+                      src="https://www.figma.com/api/mcp/asset/79019805-ef73-4eac-ac8f-7492e7162ac6"
+                      alt=""
+                    />
+                    <div class="stop__copy">
+                      <div class="stop__meta">
+                        <span>pick up</span>
+                        <span>19:30</span>
+                      </div>
+                      <h2>Hunters Point, LA</h2>
+                    </div>
+                  </article>
+
+                  <article class="stop">
+                    <img
+                      class="stop__icon"
+                      src="https://www.figma.com/api/mcp/asset/73d7efb1-fed3-4d11-b6ef-214dbe6c18da"
+                      alt=""
+                    />
+                    <div class="stop__copy">
+                      <div class="stop__meta">
+                        <span>service area</span>
+                        <span>3h 20min</span>
+                      </div>
+                      <h2>Yunnan Service Area</h2>
+                    </div>
+                  </article>
+
+                  <article class="stop">
+                    <img
+                      class="stop__icon"
+                      src="https://www.figma.com/api/mcp/asset/73d7efb1-fed3-4d11-b6ef-214dbe6c18da"
+                      alt=""
+                    />
+                    <div class="stop__copy">
+                      <div class="stop__meta">
+                        <span>service area</span>
+                        <span>2h 20min</span>
+                      </div>
+                      <h2>Yunnan Service Area</h2>
+                    </div>
+                  </article>
+
+                  <article class="stop stop--delivery">
+                    <img
+                      class="stop__icon"
+                      src="https://www.figma.com/api/mcp/asset/be5359fc-2220-4bdb-8dbe-1485e0d77d8a"
+                      alt=""
+                    />
+                    <div class="stop__copy">
+                      <div class="stop__meta">
+                        <span>Deliver to</span>
+                        <span>Around 4:30</span>
+                      </div>
+                      <h2>Meeze Point, LA</h2>
+                    </div>
+                  </article>
+
+                  <button class="add-stop" type="button">
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/8980ba96-be78-4818-aa01-d51a0f10e8fd"
+                      alt=""
+                    />
+                    <span>Add or change a stop</span>
+                  </button>
+                </div>
+
+                <button class="start-trip" type="button" aria-label="Slide right to start the trip">
+                  <span class="start-trip__track-label">Start the trip</span>
+                  <span class="start-trip__arrows" aria-hidden="true">
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/9f3269bc-1823-43b4-bd31-67ca722f9533"
+                      alt=""
+                    />
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/4c8ffd84-8318-4c20-bdcd-d3d27c30bc7b"
+                      alt=""
+                    />
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/462a2fc4-e551-4e41-9929-e641b7a55fc4"
+                      alt=""
+                    />
+                  </span>
+                  <span class="start-trip__thumb" id="trip-thumb" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <img
+                      class="start-trip__leading"
+                      src="https://www.figma.com/api/mcp/asset/8ce5554e-ffbe-4f05-985c-c4b656207f94"
+                      alt=""
+                    />
+                  </span>
+                </button>
+              </section>
+
+              <img
+                class="sheet-flourish"
+                src="./assets/ip-flourish.png"
+                alt=""
+              />
+            </section>
+
+            <section class="page page--questionnaire" aria-label="Fatigue assessment page">
+              <div class="questionnaire-page__background" aria-hidden="true">
+                <div class="questionnaire-page__texture"></div>
+                <div class="questionnaire-page__grid"></div>
+              </div>
+
+              <header class="status-bar status-bar--overlay" aria-hidden="true">
+                <span class="status-time">9:41</span>
+                <div class="status-icons">
+                  <span class="signal-bars">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="wifi-icon"></span>
+                  <span class="battery-icon"><b></b></span>
+                </div>
+              </header>
+
+              <section class="questionnaire-shell">
+                <div class="questionnaire-header">
+                  <button class="questionnaire-back" id="questionnaire-back" type="button" aria-label="Back to itinerary">
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <h1>Fatigue Assessment</h1>
+                </div>
+
+                <section class="questionnaire-card">
+                  <div class="questionnaire-block">
+                    <div class="questionnaire-block__head">
+                      <span>Driven Time</span>
+                      <strong id="driven-time-value">4.5 h</strong>
+                    </div>
+                    <input id="driven-time" class="questionnaire-slider" type="range" min="0" max="8" step="0.5" value="4.5" />
+                  </div>
+
+                  <div class="questionnaire-block">
+                    <div class="questionnaire-block__head">
+                      <span>Total Time</span>
+                      <strong id="total-time-value">7.5 h</strong>
+                    </div>
+                    <input id="total-time" class="questionnaire-slider" type="range" min="0" max="12" step="0.5" value="7.5" />
+                  </div>
+
+                  <div class="questionnaire-rest">
+                    <div class="questionnaire-block__head">
+                      <span>Rest Stops</span>
+                      <strong>Choose your stops</strong>
+                    </div>
+                    <div class="questionnaire-rest__list" id="rest-stop-list">
+                      <button class="rest-stop-card" type="button" data-stop="West Lake">
+                        <span class="rest-stop-card__title">West Lake</span>
+                        <span class="rest-stop-card__meta">28 km</span>
+                        <span class="rest-stop-card__eta">ETA 14 min</span>
+                      </button>
+                      <button class="rest-stop-card" type="button" data-stop="Linping">
+                        <span class="rest-stop-card__title">Linping</span>
+                        <span class="rest-stop-card__meta">42 km</span>
+                        <span class="rest-stop-card__eta">ETA 21 min</span>
+                      </button>
+                      <button class="rest-stop-card is-selected" type="button" data-stop="Haining">
+                        <span class="rest-stop-card__title">Haining</span>
+                        <span class="rest-stop-card__meta">67 km</span>
+                        <span class="rest-stop-card__eta">ETA 35 min</span>
+                      </button>
+                      <button class="rest-stop-card" type="button" data-stop="Tongxiang">
+                        <span class="rest-stop-card__title">Tongxiang</span>
+                        <span class="rest-stop-card__meta">84 km</span>
+                        <span class="rest-stop-card__eta">ETA 44 min</span>
+                      </button>
+                      <button class="rest-stop-card" type="button" data-stop="Jiaxing">
+                        <span class="rest-stop-card__title">Jiaxing</span>
+                        <span class="rest-stop-card__meta">102 km</span>
+                        <span class="rest-stop-card__eta">ETA 53 min</span>
+                      </button>
+                      <button class="rest-stop-card" type="button" data-stop="Jiashan">
+                        <span class="rest-stop-card__title">Jiashan</span>
+                        <span class="rest-stop-card__meta">126 km</span>
+                        <span class="rest-stop-card__eta">ETA 1 h 05 min</span>
+                      </button>
+                      <button class="rest-stop-card" type="button" data-stop="Songjiang">
+                        <span class="rest-stop-card__title">Songjiang</span>
+                        <span class="rest-stop-card__meta">148 km</span>
+                        <span class="rest-stop-card__eta">ETA 1 h 18 min</span>
+                      </button>
+                      <button class="rest-stop-card" type="button" data-stop="Qingpu">
+                        <span class="rest-stop-card__title">Qingpu</span>
+                        <span class="rest-stop-card__meta">169 km</span>
+                        <span class="rest-stop-card__eta">ETA 1 h 27 min</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <label class="questionnaire-checkbox">
+                    <input id="eeg-check" type="checkbox" />
+                    <span>I have worn the EEG device</span>
+                  </label>
+                </section>
+
+                <button class="questionnaire-confirm" id="questionnaire-confirm" type="button" disabled>
+                  Confirm and Start EEG Detection
+                </button>
+              </section>
+            </section>
+
+            <section class="page page--brain" aria-label="EEG detection page">
+              <div class="brain-page__background" aria-hidden="true">
+                <div class="brain-page__core"></div>
+              </div>
+
+              <header class="status-bar status-bar--overlay" aria-hidden="true">
+                <span class="status-time">9:41</span>
+                <div class="status-icons">
+                  <span class="signal-bars">
+                    <i></i><i></i><i></i><i></i>
+                  </span>
+                  <span class="wifi-icon"></span>
+                  <span class="battery-icon"><b></b></span>
+                </div>
+              </header>
+
+              <section class="brain-shell">
+                <button class="questionnaire-back" id="brain-back" type="button" aria-label="Back to questionnaire">
+                  Back
+                </button>
+                <div class="brain-card" id="brain-card">
+                  <div class="brain-topbar">
+                    <div class="brain-device-status">
+                      <span class="brain-device-status__dot"></span>
+                      <div>
+                        <p class="brain-device-status__label">Device Status</p>
+                        <strong>Connected</strong>
+                      </div>
+                    </div>
+                    <div class="brain-countdown">
+                      <div class="brain-countdown__ring">
+                        <svg viewBox="0 0 120 120" aria-hidden="true">
+                          <circle cx="60" cy="60" r="50"></circle>
+                          <circle id="countdown-progress" class="brain-countdown__progress" cx="60" cy="60" r="50"></circle>
+                        </svg>
+                        <span id="countdown-value">10</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="brain-hero">
+                    <p class="brain-card__kicker">BCI Detection</p>
+                    <h2>Real-time Fatigue Monitoring</h2>
+                    <p class="brain-card__copy">
+                      Neural signal simulation is now analyzing the driver's cognitive load and vigilance state.
+                    </p>
+                  </div>
+
+                  <section class="brain-wave-card">
+                    <div class="brain-wave-card__legend">
+                      <span class="target">Target</span>
+                      <span class="eeg">EEG</span>
+                      <span class="face">Face</span>
+                      <span class="flf">FLF</span>
+                      <span class="dlf">DLF</span>
+                    </div>
+                    <canvas id="eeg-canvas" class="brain-wave-card__canvas" width="590" height="276"></canvas>
+                    <div class="brain-wave-card__overlay" id="wave-overlay"></div>
+                  </section>
+
+                  <section class="brain-stream-card">
+                    <div class="brain-stream-card__head">
+                      <span>Live Signal Matrix</span>
+                      <strong id="selected-stop-label">Recommended stops: Haining</strong>
+                    </div>
+                    <div class="brain-stream-card__list" id="live-stream"></div>
+                  </section>
+
+                  <div class="brain-result" id="brain-result" hidden>
+                    <div class="brain-result__card" id="brain-result-card">
+                      <p class="brain-result__status" id="brain-result-status">Normal</p>
+                      <h3 id="brain-result-title">Focus Optimal. Enjoy your drive.</h3>
+                      <p id="brain-result-copy"></p>
+                      <p class="brain-result__hint">Redirecting to the matched fatigue video...</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <section class="page page--video" aria-label="Fatigue state video page">
+              <video
+                id="fatigue-video-page"
+                class="fatigue-video-page__video"
+                muted
+                playsinline
+                autoplay
+                loop
+                preload="auto"
+              ></video>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      (function () {
+        const DESIGN_WIDTH = 750;
+        const DESIGN_HEIGHT = 1624;
+        const TRIGGER_RATIO = 0.72;
+        const screen = document.querySelector(".screen");
+        const pageStack = document.querySelector(".page-stack");
+        const thumb = document.getElementById("trip-thumb");
+        const itineraryPage = document.querySelector(".page--itinerary");
+        const questionnairePage = document.querySelector(".page--questionnaire");
+        const brainPage = document.querySelector(".page--brain");
+        const videoPage = document.querySelector(".page--video");
+        const startTrip = document.querySelector(".start-trip");
+        const questionnaireBack = document.getElementById("questionnaire-back");
+        const brainBack = document.getElementById("brain-back");
+        const drivenTime = document.getElementById("driven-time");
+        const totalTime = document.getElementById("total-time");
+        const drivenTimeValue = document.getElementById("driven-time-value");
+        const totalTimeValue = document.getElementById("total-time-value");
+        const restStopList = document.getElementById("rest-stop-list");
+        const eegCheck = document.getElementById("eeg-check");
+        const questionnaireConfirm = document.getElementById("questionnaire-confirm");
+        const brainCard = document.getElementById("brain-card");
+        const countdownValue = document.getElementById("countdown-value");
+        const countdownProgress = document.getElementById("countdown-progress");
+        const eegCanvas = document.getElementById("eeg-canvas");
+        const liveStream = document.getElementById("live-stream");
+        const selectedStopLabel = document.getElementById("selected-stop-label");
+        const brainResult = document.getElementById("brain-result");
+        const brainResultCard = document.getElementById("brain-result-card");
+        const brainResultStatus = document.getElementById("brain-result-status");
+        const brainResultTitle = document.getElementById("brain-result-title");
+        const brainResultCopy = document.getElementById("brain-result-copy");
+        const waveOverlay = document.getElementById("wave-overlay");
+        const fatigueVideoPage = document.getElementById("fatigue-video-page");
+        let dragState = null;
+        let selectedStops = ["Haining"];
+        let detectionInterval = null;
+        let dataInterval = null;
+        let audioInterval = null;
+        let countdown = 10;
+        let detectionRunning = false;
+        let animationFrameId = null;
+        let currentDetectionResult = null;
+        let resultRedirectTimeout = null;
+        const countdownLength = 314.1592653589793;
+        const videoSources = {
+          normal: "./assets/normal-state.mp4",
+          mild: "./assets/mild-fatigue.mp4",
+          moderate: "./assets/moderate-fatigue.mp4",
+          severe: "./assets/severe-fatigue.mp4"
+        };
+        const detectionResults = [
+          {
+            key: "normal",
+            status: "Normal",
+            title: "Focus Optimal. Enjoy your drive.",
+            copy: function (stop) {
+              return `Signal quality is stable. No immediate action needed. Keep ${stop} as your optional recovery plan.`;
+            }
+          },
+          {
+            key: "mild",
+            status: "Mild",
+            title: "Slight fatigue detected. Coffee recommended.",
+            copy: function (stop) {
+              return `Mild fatigue markers appeared. Consider a short caffeine break near ${stop}.`;
+            }
+          },
+          {
+            key: "moderate",
+            status: "Moderate",
+            title: "Fatigue rising. Please find a rest area soon.",
+            copy: function (stop) {
+              return `Attention fluctuation is increasing. ${stop} is now the recommended recovery point.`;
+            }
+          },
+          {
+            key: "severe",
+            status: "Severe",
+            title: "CRITICAL FATIGUE. Stop driving immediately!",
+            copy: function (stop) {
+              return `Critical fatigue indicators detected. Pull over safely and head to ${stop} immediately.`;
+            }
+          }
+        ];
+
+        function playAudio(type) {
+          console.log("Audio cue placeholder:", type);
+        }
+
+        function updateScale() {
+          if (!screen) return;
+          const viewportWidth = window.innerWidth;
+          const viewportHeight = window.innerHeight;
+          const scale = Math.min(viewportWidth / DESIGN_WIDTH, viewportHeight / DESIGN_HEIGHT);
+          screen.style.setProperty("--scale", String(scale));
+          screen.style.width = `${Math.round(DESIGN_WIDTH * scale)}px`;
+          screen.style.height = `${Math.round(DESIGN_HEIGHT * scale)}px`;
+        }
+
+        function getMaxOffset() {
+          return startTrip.offsetWidth - thumb.offsetWidth - 7 - 15;
+        }
+
+        function setThumbProgress(progress) {
+          const maxOffset = getMaxOffset();
+          const offset = Math.max(0, Math.min(maxOffset, maxOffset * progress));
+          startTrip.style.setProperty("--thumb-offset", `${offset}px`);
+          startTrip.style.setProperty("--trip-progress", String(progress));
+          startTrip.style.setProperty("--trip-fill", `${offset + thumb.offsetWidth}px`);
+          pageStack.style.setProperty("--questionnaire-preview-opacity", String(0.08 + progress * 0.62));
+          pageStack.style.setProperty("--questionnaire-preview-shift", `${(1 - progress) * 58}px`);
+          thumb.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+        }
+
+        function activateQuestionnairePage() {
+          pageStack.classList.add("is-questionnaire-active");
+          pageStack.classList.remove("is-brain-active");
+          itineraryPage.classList.remove("is-active");
+          questionnairePage.classList.add("is-active");
+          brainPage.classList.remove("is-active");
+          setThumbProgress(1);
+        }
+
+        function activateBrainPage() {
+          pageStack.classList.remove("is-video-active");
+          pageStack.classList.add("is-brain-active");
+          questionnairePage.classList.remove("is-active");
+          brainPage.classList.add("is-active");
+          videoPage.classList.remove("is-active");
+          startBrainDetection();
+        }
+
+        function activateVideoPage() {
+          if (!currentDetectionResult) {
+            const fallbackKey = (brainResultStatus.textContent || "").trim().toLowerCase();
+            currentDetectionResult = detectionResults.find(function (item) {
+              return item.key === fallbackKey || item.status.toLowerCase() === fallbackKey;
+            }) || detectionResults[0];
+          }
+          stopBrainDetection(false);
+          brainResult.classList.remove("is-visible");
+          brainResult.hidden = true;
+          pageStack.classList.add("is-video-active");
+          pageStack.classList.remove("is-brain-active");
+          brainPage.classList.remove("is-active");
+          videoPage.classList.add("is-active");
+          fatigueVideoPage.pause();
+          fatigueVideoPage.src = videoSources[currentDetectionResult.key];
+          fatigueVideoPage.load();
+          fatigueVideoPage.play().catch(function () {});
+        }
+
+        function resetToItinerary() {
+          pageStack.classList.remove("is-questionnaire-active", "is-brain-active", "is-video-active");
+          itineraryPage.classList.add("is-active");
+          questionnairePage.classList.remove("is-active");
+          brainPage.classList.remove("is-active");
+          videoPage.classList.remove("is-active");
+          fatigueVideoPage.pause();
+          window.clearTimeout(resultRedirectTimeout);
+          setThumbProgress(0);
+        }
+
+        function backToQuestionnaire() {
+          pageStack.classList.remove("is-brain-active", "is-video-active");
+          pageStack.classList.add("is-questionnaire-active");
+          questionnairePage.classList.add("is-active");
+          brainPage.classList.remove("is-active");
+          videoPage.classList.remove("is-active");
+          fatigueVideoPage.pause();
+          window.clearTimeout(resultRedirectTimeout);
+          stopBrainDetection(true);
+        }
+
+        function pointerDown(event) {
+          if (pageStack.classList.contains("is-questionnaire-active") || pageStack.classList.contains("is-brain-active")) return;
+          event.preventDefault();
+          const rect = startTrip.getBoundingClientRect();
+          const thumbRect = thumb.getBoundingClientRect();
+          dragState = {
+            startX: event.clientX,
+            baseOffset: thumbRect.left - rect.left - 7
+          };
+          startTrip.classList.add("is-dragging");
+        }
+
+        function pointerMove(event) {
+          if (!dragState || pageStack.classList.contains("is-questionnaire-active") || pageStack.classList.contains("is-brain-active")) return;
+          const maxOffset = getMaxOffset();
+          const delta = (event.clientX - dragState.startX) / Number(getComputedStyle(screen).getPropertyValue("--scale"));
+          const offset = Math.max(0, Math.min(maxOffset, dragState.baseOffset + delta));
+          const progress = maxOffset === 0 ? 0 : offset / maxOffset;
+          setThumbProgress(progress);
+        }
+
+        function pointerUp() {
+          if (!dragState) return;
+          startTrip.classList.remove("is-dragging");
+          const current = parseFloat(thumb.getAttribute("aria-valuenow")) / 100;
+          dragState = null;
+          if (current >= TRIGGER_RATIO) {
+            activateQuestionnairePage();
+          } else {
+            resetToItinerary();
+          }
+        }
+
+        function formatHours(value) {
+          return `${Number(value).toFixed(1)} h`;
+        }
+
+        function updateQuestionnaireButton() {
+          questionnaireConfirm.disabled = !eegCheck.checked;
+        }
+
+        function getSelectedStops() {
+          return Array.from(restStopList.querySelectorAll(".rest-stop-card.is-selected")).map(function (card) {
+            return card.getAttribute("data-stop");
+          });
+        }
+
+        function formatSelectedStops(stops) {
+          if (!stops || !stops.length) return "No stop selected";
+          if (stops.length === 1) return stops[0];
+          if (stops.length === 2) return stops[0] + " and " + stops[1];
+          return stops.slice(0, 2).join(", ") + " +" + (stops.length - 2);
+        }
+
+        function updateCountdownUi() {
+          countdownValue.textContent = String(countdown);
+          const progress = countdown / 10;
+          countdownProgress.style.strokeDashoffset = String(countdownLength * (1 - progress));
+        }
+
+        function addStreamEntry() {
+          const target = (-0.025 + Math.random() * 0.035).toFixed(3);
+          const eeg = (-0.01 + Math.random() * 0.085).toFixed(3);
+          const face = (-0.035 + Math.random() * 0.045).toFixed(3);
+          const flf = (-0.02 + Math.random() * 0.055).toFixed(3);
+          const dlf = (-0.018 + Math.random() * 0.05).toFixed(3);
+          const entry = document.createElement("div");
+          entry.className = "brain-stream-entry";
+          entry.innerHTML =
+            '<span>Target: ' + target + "</span>" +
+            '<span>EEG: ' + eeg + "</span>" +
+            '<span>Face: ' + face + "</span>" +
+            '<span>FLF: ' + flf + "</span>" +
+            "<span>DLF: " + dlf + "</span>";
+          liveStream.prepend(entry);
+          while (liveStream.children.length > 14) {
+            liveStream.removeChild(liveStream.lastElementChild);
+          }
+        }
+
+        function startAudioCues() {
+          clearInterval(audioInterval);
+          audioInterval = window.setInterval(function () {
+            if (!detectionRunning) return;
+            if (countdown <= 3 && countdown > 0) {
+              playAudio("tick");
+            }
+          }, 250);
+        }
+
+        function showDetectionResult() {
+          const result = detectionResults[Math.floor(Math.random() * detectionResults.length)];
+          const stopLabel = formatSelectedStops(selectedStops);
+          currentDetectionResult = result;
+          brainCard.classList.toggle("is-severe", result.key === "severe");
+          brainResultCard.className = "brain-result__card is-" + result.key;
+          brainResultStatus.textContent = result.status;
+          brainResultTitle.textContent = result.title;
+          brainResultCopy.textContent = result.copy(stopLabel);
+          brainResult.hidden = false;
+          window.requestAnimationFrame(function () {
+            brainResult.classList.add("is-visible");
+          });
+          window.clearTimeout(resultRedirectTimeout);
+          resultRedirectTimeout = window.setTimeout(function () {
+            activateVideoPage();
+          }, 1600);
+          playAudio("complete");
+        }
+
+        function stopBrainDetection(resetOnly) {
+          detectionRunning = false;
+          window.clearInterval(detectionInterval);
+          window.clearInterval(dataInterval);
+          window.clearInterval(audioInterval);
+          if (animationFrameId) {
+            window.cancelAnimationFrame(animationFrameId);
+          }
+          detectionInterval = null;
+          dataInterval = null;
+          audioInterval = null;
+          animationFrameId = null;
+          brainCard.classList.remove("is-severe");
+          window.clearTimeout(resultRedirectTimeout);
+          if (resetOnly) {
+            currentDetectionResult = null;
+            brainResult.hidden = true;
+            brainResult.classList.remove("is-visible");
+            waveOverlay.classList.remove("is-complete");
+          } else {
+            waveOverlay.classList.remove("is-complete");
+          }
+        }
+
+        function createEegRenderer(canvas) {
+          const context = canvas.getContext("2d");
+          const dpi = Math.max(window.devicePixelRatio || 1, 1);
+          const logicalWidth = 590;
+          const logicalHeight = 276;
+          canvas.width = logicalWidth * dpi;
+          canvas.height = logicalHeight * dpi;
+          context.scale(dpi, dpi);
+
+          const waves = [
+            { key: "target", amplitude: 12, speed: 0.0025, frequency: 0.012, color: "#2853ff", width: 3.2, offset: 0.0, alpha: 0.95, baseline: 150, dashed: true, drift: -0.018 },
+            { key: "eeg", amplitude: 24, speed: 0.0042, frequency: 0.028, color: "#8bf78c", width: 2.6, offset: 0.9, alpha: 0.92, baseline: 132 },
+            { key: "face", amplitude: 14, speed: 0.0038, frequency: 0.021, color: "#d77a72", width: 2.1, offset: 1.8, alpha: 0.86, baseline: 146 },
+            { key: "flf", amplitude: 18, speed: 0.0031, frequency: 0.024, color: "#3f63e8", width: 2.4, offset: 2.5, alpha: 0.9, baseline: 140 },
+            { key: "dlf", amplitude: 16, speed: 0.0035, frequency: 0.022, color: "#101318", width: 2.8, offset: 3.2, alpha: 0.9, baseline: 142 }
+          ];
+
+          function draw(time) {
+            context.clearRect(0, 0, logicalWidth, logicalHeight);
+            context.fillStyle = "rgba(8, 14, 21, 0.96)";
+            context.fillRect(0, 0, logicalWidth, logicalHeight);
+
+            context.strokeStyle = "rgba(255,255,255,0.06)";
+            context.lineWidth = 1;
+            for (let row = 28; row < logicalHeight - 12; row += 40) {
+              context.beginPath();
+              context.moveTo(42, row);
+              context.lineTo(logicalWidth - 14, row);
+              context.stroke();
+            }
+            for (let col = 42; col < logicalWidth - 14; col += 90) {
+              context.beginPath();
+              context.moveTo(col, 18);
+              context.lineTo(col, logicalHeight - 24);
+              context.stroke();
+            }
+
+            context.strokeStyle = "rgba(255,255,255,0.28)";
+            context.lineWidth = 1.4;
+            context.beginPath();
+            context.moveTo(42, 18);
+            context.lineTo(42, logicalHeight - 24);
+            context.lineTo(logicalWidth - 12, logicalHeight - 24);
+            context.stroke();
+
+            context.fillStyle = "rgba(255,255,255,0.66)";
+            context.font = '12px "SF Pro Display", sans-serif';
+            context.fillText("Valence", 10, 30);
+            context.fillText("0.3", 12, 34);
+            context.fillText("0.1", 12, 88);
+            context.fillText("0", 20, 148);
+            context.fillText("-0.1", 8, 206);
+            context.fillText("-0.2", 8, 258);
+            context.fillText("Time (Sec)", 240, 270);
+
+            waves.forEach(function (wave) {
+              context.beginPath();
+              if (wave.dashed) {
+                context.setLineDash([10, 9]);
+              } else {
+                context.setLineDash([]);
+              }
+              for (let x = 42; x <= logicalWidth - 12; x += 2) {
+                const waveTime = time * wave.speed + wave.offset;
+                const envelope =
+                  0.56 +
+                  Math.sin(waveTime * 0.2 + x * 0.0032) * 0.12 +
+                  Math.cos(waveTime * 0.1 + x * 0.0046) * 0.08;
+                const irregularity =
+                  Math.sin(x * wave.frequency * 0.55 + waveTime * 0.62) * wave.amplitude * 0.32 +
+                  Math.sin(x * wave.frequency * 1.3 + waveTime * 0.94) * wave.amplitude * 0.18 +
+                  Math.cos(x * wave.frequency * 2.1 + waveTime * 0.38) * wave.amplitude * 0.1;
+                const drift =
+                  wave.dashed && countdown <= 3
+                    ? (10 - countdown) * 6 + Math.sin(x * 0.03 + waveTime) * 6
+                    : Math.sin(waveTime * 0.045) * wave.amplitude * 0.08;
+                const y =
+                  wave.baseline +
+                  (wave.drift || 0) * (x - 42) * 0.04 +
+                  drift +
+                  Math.sin(x * wave.frequency + waveTime) * wave.amplitude * envelope +
+                  irregularity;
+                if (x === 42) {
+                  context.moveTo(x, y);
+                } else {
+                  context.lineTo(x, y);
+                }
+              }
+              context.strokeStyle = wave.color;
+              context.globalAlpha = wave.alpha;
+              context.lineWidth = wave.width;
+              context.shadowColor = wave.color;
+              context.shadowBlur = wave.dashed ? 0 : 10;
+              context.stroke();
+            });
+            context.setLineDash([]);
+
+            context.globalAlpha = 1;
+            context.shadowBlur = 0;
+
+            if (detectionRunning) {
+              animationFrameId = window.requestAnimationFrame(draw);
+            }
+          }
+
+          return {
+            start: function () {
+              detectionRunning = true;
+              animationFrameId = window.requestAnimationFrame(draw);
+            },
+            stop: function () {
+              detectionRunning = false;
+            }
+          };
+        }
+
+        const eegRenderer = createEegRenderer(eegCanvas);
+
+        function startBrainDetection() {
+          stopBrainDetection(true);
+          selectedStops = getSelectedStops();
+          selectedStopLabel.textContent = "Recommended stops: " + formatSelectedStops(selectedStops);
+          countdown = 10;
+          updateCountdownUi();
+          liveStream.innerHTML = "";
+          brainResult.hidden = true;
+          brainResult.classList.remove("is-visible");
+          waveOverlay.classList.remove("is-complete");
+          addStreamEntry();
+          addStreamEntry();
+          addStreamEntry();
+          eegRenderer.start();
+          startAudioCues();
+
+          dataInterval = window.setInterval(addStreamEntry, 200);
+          detectionInterval = window.setInterval(function () {
+            countdown -= 1;
+            updateCountdownUi();
+            if (countdown <= 0) {
+              window.clearInterval(detectionInterval);
+              window.clearInterval(dataInterval);
+              window.clearInterval(audioInterval);
+              eegRenderer.stop();
+              waveOverlay.classList.add("is-complete");
+              showDetectionResult();
+            }
+          }, 1000);
+        }
+
+        thumb.addEventListener("pointerdown", pointerDown);
+        window.addEventListener("pointermove", pointerMove);
+        window.addEventListener("pointerup", pointerUp);
+        window.addEventListener("pointercancel", pointerUp);
+
+        thumb.addEventListener("keydown", function (event) {
+          if (event.key === "ArrowRight" || event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            activateQuestionnairePage();
+          }
+        });
+
+        questionnaireBack.addEventListener("click", resetToItinerary);
+        brainBack.addEventListener("click", backToQuestionnaire);
+        questionnaireConfirm.addEventListener("click", activateBrainPage);
+
+        drivenTime.addEventListener("input", function () {
+          drivenTimeValue.textContent = formatHours(drivenTime.value);
+        });
+
+        totalTime.addEventListener("input", function () {
+          totalTimeValue.textContent = formatHours(totalTime.value);
+        });
+
+        restStopList.addEventListener("click", function (event) {
+          const target = event.target.closest(".rest-stop-card");
+          if (!target) return;
+          target.classList.toggle("is-selected");
+          selectedStops = getSelectedStops();
+        });
+
+        eegCheck.addEventListener("change", updateQuestionnaireButton);
+
+        window.addEventListener("resize", function () {
+          updateScale();
+          if (pageStack.classList.contains("is-questionnaire-active")) {
+            setThumbProgress(1);
+          } else {
+            setThumbProgress(0);
+          }
+        });
+
+        updateScale();
+        setThumbProgress(0);
+        updateQuestionnaireButton();
+      })();
+    </script>
+  </body>
+</html>
